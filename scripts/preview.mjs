@@ -12,6 +12,7 @@ const types = {
   svg: 'image/svg+xml',
   txt: 'text/plain; charset=utf-8',
   wasm: 'application/wasm',
+  webp: 'image/webp',
   xml: 'application/xml'
 };
 const port = Number(process.argv[2] ?? 4173);

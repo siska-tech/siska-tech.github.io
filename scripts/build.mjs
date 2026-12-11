@@ -20,31 +20,6 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
 const link = (url, label, attributes = '') => `<a href="${escape(url)}"${attributes}>${escape(label)}</a>`;
-const icon = `<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M5 8h22v16H5zM10 13h5l-4 6m7 0h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 5v3m6-3v3m6-3v3M10 24v3m6-3v3m6-3v3" stroke="currentColor" stroke-width="2"/></svg>`;
-
-const heroArt = `<svg viewBox="0 0 600 445" aria-hidden="true" class="hero-art">
-  <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#25343d" stroke-width="1"/></pattern></defs>
-  <rect width="600" height="445" fill="url(#grid)"/>
-  <g class="board">
-    <path d="M76 48H526L558 80V367L528 397H76L44 365V80Z" fill="#14252a" stroke="#507a75"/>
-    <path d="M92 62H512L542 91V351L514 381H91L60 354V91Z" fill="url(#grid)" stroke="#293f43"/>
-    <g fill="#101a20" stroke="#76a397"><circle cx="81" cy="85" r="7"/><circle cx="521" cy="85" r="7"/><circle cx="81" cy="360" r="7"/><circle cx="521" cy="360" r="7"/></g>
-    <g fill="none" stroke="#6db79f" stroke-width="1.6">
-      <path d="M150 125h60l32 32h36M150 137h54l32 32h42M150 149h47l32 32h49M150 161h40l32 32h56M150 173h33l32 32h63"/>
-      <path d="M150 289h59l37-37h32M150 301h65l37-37h26M150 313h72l37-37h19"/>
-      <path d="M354 158h37l31-31h57M354 170h43l31-31h51M354 182h50l31-31h44M354 194h56l31-31h38"/>
-      <path d="M354 234h44l35 35h46M354 246h38l35 35h52M354 258h31l35 35h59M354 270h25l35 35h65"/>
-    </g>
-    <g fill="#e9bd7c"><path d="M291 139v-18h3v18zm12 0v-18h3v18zm12 0v-18h3v18zm12 0v-18h3v18zm12 0v-18h3v18zM291 290v18h3v-18zm12 0v18h3v-18zm12 0v18h3v-18zm12 0v18h3v-18zm12 0v18h3v-18z"/></g>
-    <rect x="271" y="139" width="88" height="151" rx="3" fill="#101920" stroke="#8de0c0"/>
-    <path d="M288 164h54v101h-54zM299 194h32v42h-32z" fill="none" stroke="#385e58"/>
-    <path d="M304 216h7l4-11 5 21 4-10h6" fill="none" stroke="#8de0c0" stroke-width="2"/>
-    <g fill="#1b3036" stroke="#6c9189"><rect x="109" y="112" width="41" height="73"/><rect x="109" y="275" width="41" height="52"/><rect x="479" y="112" width="32" height="61"/><rect x="479" y="257" width="32" height="59"/></g>
-    <g fill="#9cbdba" font-family="monospace" font-size="11" letter-spacing="1.4"><text x="109" y="101">INPUT</text><text x="109" y="346">MEMORY</text><text x="473" y="101">VIDEO</text><text x="473" y="337">AUDIO</text><text x="287" y="329">COMPUTE</text></g>
-    <path d="M219 73h145m-145 299h145" stroke="#375451" stroke-dasharray="3 6" />
-  </g>
-</svg>`;
-
 const diagrams = {
   hd: ['RP2040', 'SPI / QSPI', 'FPGA', 'HDMI'],
   koto: ['Koto', 'Bytecode', 'Koto VM', 'PicoCalc'],
@@ -52,6 +27,7 @@ const diagrams = {
   xlsx: ['XLSX', 'Rust / WASM', 'Markdown'],
   '6502': ['W65C02S', 'FPGA', 'PSRAM']
 };
+const categoryIcons = { systems: 'computing', edge: 'ai', tools: 'tools', interface: 'interface', retro: 'retro' };
 
 function render(language, index) {
   const local = index === 1;
@@ -83,7 +59,7 @@ function render(language, index) {
     </div>
   </article>`).join('\n');
   const catalog = Object.entries(site.categories).map(([category, title]) => `<section class="catalog-group" data-project-group>
-    <h3>${tr(title)}</h3><ul class="project-list">
+    <h3><img src="${prefix}assets/icon-${categoryIcons[category]}.svg" alt="" width="30" height="30" loading="lazy">${tr(title)}</h3><ul class="project-list">
       ${projects.filter(project => project.category === category).map(project => `<li data-project="${category}" id="project-${project.id}">
         <div><h4>${link(project.repo, project.name + ' ↗')}</h4><p>${escape(project.description[language])}</p>${tags(project)}</div>
         <div class="project-meta">${status(project)}
@@ -95,7 +71,7 @@ function render(language, index) {
     </ul></section>`).join('\n');
   const localeLinks = `<span class="languages"><a href="${prefix}" lang="en"${local ? '' : ' aria-current="page"'}>EN</a><a href="${prefix}ja/" lang="ja"${local ? ' aria-current="page"' : ''}>日本語</a></span>`;
   const sectionTitle = (id, title, intro) => `<div class="section-head"><h2 id="${id}">${t(title)}</h2>${intro ? `<p>${t(intro)}</p>` : ''}</div>`;
-  const logo = `<a class="brand" href="${local ? './' : prefix}">${icon}<span>SISKA TECH</span></a>`;
+  const logo = `<a class="brand" href="${local ? './' : prefix}"><img src="${prefix}assets/logo-dark.svg" alt="SISKA TECH — Independent Computing Lab" width="210" height="40"></a>`;
   const title = local ? 'SISKA TECH | 小さな計算機を探る独立系ラボ' : 'SISKA TECH | Independent Computing Lab';
 
   return `<!doctype html>
@@ -104,7 +80,7 @@ function render(language, index) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#10151b">
+  <meta name="theme-color" content="#0b111b">
   <title>${title}</title>
   <meta name="description" content="${escape(t('description'))}">
   <link rel="canonical" href="${site.origin + route}">
@@ -121,6 +97,8 @@ function render(language, index) {
   <meta property="og:image" content="${site.origin}/assets/social.png">
   <meta property="og:image:alt" content="SISKA TECH — Independent Computing Lab">
   <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${prefix}assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="${prefix}assets/favicon-180.png" sizes="180x180">
   <link rel="stylesheet" href="${prefix}assets/site.css">
   <noscript><style>.filters{display:none}</style></noscript>
   <script src="${prefix}assets/site.js" defer></script>
@@ -133,11 +111,10 @@ function render(language, index) {
   </div></header>
   <main id="main" tabindex="-1">
     <section class="hero"><div class="wrap hero-inner">
-      <div class="hero-copy"><p class="eyebrow" lang="en">Independent Computing Lab</p>
-      <h1>${t('titleLines').map(line => `<span>${line}</span>`).join('')}</h1>
+      <div class="hero-copy"><h1>${t('titleLines').map(line => `<span>${line}</span>`).join('')}</h1>
       <p class="lead">${t('description')}</p>
       <div class="hero-actions">${link('#projects', t('explore') + ' ↓', ' class="button primary"')}${link(site.github, t('view') + ' ↗', ' class="button secondary"')}</div></div>
-      <figure class="hero-figure">${heroArt}<figcaption>${local ? '小型システムの構成図' : 'Anatomy of a small system'}</figcaption></figure>
+      <figure class="hero-figure"><img class="hero-art" src="${prefix}assets/hero-concept.webp" alt="${local ? '基板の上に重なるソフトウェアのレイヤー' : 'Software layers floating above a circuit board'}" width="382" height="221" fetchpriority="high"><figcaption>${local ? '小型コンピューティングのコンセプトイラスト' : 'Small computing systems · Concept illustration'}</figcaption></figure>
     </div></section>
     <section class="band wrap" id="projects" aria-labelledby="featured-heading">
       ${sectionTitle('featured-heading', 'featured', 'featuredIntro')}<div class="feature-grid">${featured}</div>
@@ -170,7 +147,11 @@ function render(language, index) {
       </ul></details>
     </div></section>
     <section class="band wrap" id="features" aria-labelledby="research-heading">
-      ${sectionTitle('research-heading', 'research')}<div class="research-grid">${site.research.map(topic => `<article><h3>${tr(topic.title)}</h3><p>${tr(topic.text)}</p>${projectLink(topic.project)}</article>`).join('')}</div>
+      ${sectionTitle('research-heading', 'research')}
+      <div class="research-layout">
+        <figure class="research-figure"><img src="${prefix}assets/research-concept.webp" alt="${local ? '基板とオシロスコープが並ぶ作業台' : 'A workbench with circuit boards and an oscilloscope'}" width="317" height="123" loading="lazy"><figcaption>${local ? '実験環境のコンセプトイラスト' : 'Electronics workbench · Concept illustration'}</figcaption></figure>
+        <div class="research-grid">${site.research.map(topic => `<article><h3>${tr(topic.title)}</h3><p>${tr(topic.text)}</p>${projectLink(topic.project)}</article>`).join('')}</div>
+      </div>
     </section>
     <section class="band panel" id="about" aria-labelledby="about-heading"><div class="wrap about">
       <div id="profile">${sectionTitle('about-heading', 'aboutTitle')}</div><div><p>${t('aboutBody')}</p><div class="actions">${link(site.github, 'GitHub ↗')}${link('https://note.com/siskatech', 'note ↗')}${link('https://note.com/siskatech/n/na4370e14f31d', local ? '紹介記事 ↗' : 'Profile article (Japanese) ↗')}</div></div>
