@@ -1,0 +1,82 @@
+{
+  "origin": "https://siska-tech.github.io",
+  "github": "https://github.com/siska-tech",
+  "assetSource": "https://github.com/siska-tech/kagura/blob/eb1c8c7529fb3c80920014e8f21bcaf81832d010/docs/images/demo-720p.png",
+  "categories": {
+    "systems": ["Computing Systems", "コンピューティング基盤"],
+    "edge": ["AI & Edge Computing", "AI・エッジコンピューティング"],
+    "tools": ["Productivity & Developer Tools", "実用・開発ツール"],
+    "interface": ["Human Interface & Language", "入力・言語"],
+    "retro": ["Retro Computing & Archives", "レトロコンピューティング"]
+  },
+  "statuses": {
+    "hardware": ["Hardware results published", "実機検証記録あり"],
+    "released": ["Release available", "リリースあり"],
+    "pending": ["Hardware validation pending", "実機照合待ち"],
+    "design": ["Design proposal", "設計構想"],
+    "experimental": ["Experimental", "実験"],
+    "fork": ["Upstream fork", "フォーク"],
+    "library": ["Library & browser build", "ライブラリ・ブラウザ版あり"],
+    "browser": ["Browser build available", "ブラウザ版あり"]
+  },
+  "labels": {
+    "skip": ["Skip to content", "本文へ移動"],
+    "projects": ["Projects", "プロジェクト"],
+    "technology": ["Technology", "技術体系"],
+    "playground": ["Playground", "プレイグラウンド"],
+    "about": ["About", "活動について"],
+    "titleLines": [["Small systems.", "Big possibilities."], ["小さなシステムに、", "大きな可能性を。"]],
+    "description": ["SISKA TECH is an independent computing lab. We explore what small machines can do, from FPGA graphics and embedded runtimes to local inference and practical software.", "SISKA TECH は、小さな計算機の可能性を探る独立系の開発活動です。FPGA の映像回路や組み込みランタイムから、手元で動く AI、実用ソフトまで開発しています。"],
+    "explore": ["Explore projects", "プロジェクトを見る"],
+    "view": ["View on GitHub", "GitHub で見る"],
+    "featured": ["Featured projects", "注目プロジェクト"],
+    "featuredIntro": ["Graphics hardware, embedded software and tools that run on your own machine.", "映像回路、組み込みソフト、手元で動く実用ツール。"],
+    "techTitle": ["From circuits to applications", "回路からアプリケーションまで"],
+    "techIntro": ["Explore the layers to see what connects in published implementations and where projects can be used on their own.", "レイヤーごとに、公開実装での接続、設計段階の関係、単独で利用できる成果を確認できます。"],
+    "all": ["All projects", "全プロジェクト"],
+    "allIntro": ["Public repositories, including smaller tools and upstream forks.", "小さなツールや上流プロジェクトのフォークも含む、公開リポジトリの一覧です。"],
+    "search": ["Search projects", "プロジェクトを検索"],
+    "category": ["Category", "カテゴリ"],
+    "any": ["All categories", "すべてのカテゴリ"],
+    "matches": ["{count} projects", "{count} 件"],
+    "empty": ["No matching projects.", "条件に一致するプロジェクトはありません。"],
+    "demoIntro": ["Try the browser tools. Some interfaces are in Japanese.", "ブラウザで試せるツールです。操作画面は日本語のものもあります。"],
+    "ocrArchive": ["Earlier OCR builds", "OCR の旧バージョン"],
+    "research": ["Research & experiments", "研究・実験"],
+    "aboutTitle": ["Why build small systems?", "なぜ、小さなシステムを作るのか"],
+    "aboutBody": ["Memory, power and bandwidth limits make design choices visible. SISKA TECH is an independent open-source practice that uses those constraints to explore ideas across circuits, systems software and applications. Older machines offer techniques worth revisiting, while Rust, FPGA logic and WebAssembly give those ideas new places to run.", "メモリ、電力、帯域に制約があると、設計の選択がはっきり見えてきます。SISKA TECH は、その制約を手がかりに、回路からシステムソフト、アプリまでを横断する個人のオープンソース活動です。往年の計算機から学んだ手法を、Rust、FPGA、WebAssembly で今の環境に持ち込みます。"],
+    "docs": ["Docs", "資料"],
+    "demo": ["Demo", "デモ"],
+    "video": ["Demo video", "デモ動画"],
+    "release": ["Release", "リリース"],
+    "source": ["Site source", "サイトのソース"],
+    "license": ["Project licenses", "ライセンス情報"],
+    "licenseBody": ["Licenses apply per repository. See each project and the asset credits for details.", "ライセンスはプロジェクトごとに異なります。各リポジトリと素材の出典を確認してください。"],
+    "credits": ["Asset credits", "素材の出典"],
+    "pushed": ["Last push", "最終 push"],
+    "stars": ["GitHub stars", "GitHub スター"]
+  },
+  "layers": [
+    {"title":["Applications & input","アプリケーション・入力"],"examples":"xlsxzero / DividedKanaKeyboard","kind":["Independent components","独立コンポーネント"],"text":["xlsxzero converts spreadsheet data in the browser via WebAssembly. DividedKanaKeyboard implements chorded kana input in keyboard firmware.","xlsxzero は WebAssembly で表計算データを変換します。DividedKanaKeyboard は同時打鍵かな入力をキーボード側に実装します。"],"projects":["xlsxzero","DividedKanaKeyboard"]},
+    {"title":["Language & runtime","言語・ランタイム"],"examples":"Koto bytecode / MicroPython","kind":["Implemented connections","実装済みの接続"],"text":["KotoOS runs apps compiled to Koto bytecode. On KAGURA-9, the KAGURA SDK connects RP2040 MicroPython firmware to the graphics and sound chip, and kagura-desktop uses the SDK.","KotoOS は Koto バイトコードにコンパイルしたアプリを実行します。KAGURA SDK は RP2040 の MicroPython ファームウェアと KAGURA-9 を接続し、kagura-desktop はその SDK を使用します。"],"projects":["KotoOS","kagura-sdk","kagura-desktop"]},
+    {"title":["System software","システムソフトウェア"],"examples":"KotoOS / PicoCalc","kind":["Implemented connection","実装済みの接続"],"text":["KotoOS v0.2 documents real-hardware support on PicoCalc with RP2040 and RP2350A. It includes its own shell, runtime and Japanese input.","KotoOS v0.2 は RP2040 と RP2350A の PicoCalc 実機に対応し、シェル、ランタイム、日本語入力を備えます。"],"projects":["KotoOS"]},
+    {"title":["Storage & memory","ストレージ・メモリ"],"examples":"PSRAM / koto-psram","kind":["Independent component","独立コンポーネント"],"text":["koto-psram provides a standalone no_std driver foundation for PicoCalc-style QPI PSRAM on RP2040. KAGURA-HD uses PSRAM for its framebuffer.","koto-psram は PicoCalc と同様の QPI PSRAM を使う RP2040 向けの独立ドライバです。KAGURA-HD はフレームバッファに PSRAM を利用します。"],"projects":["koto-psram","kagura-hd"]},
+    {"title":["Computing hardware","コンピューティングハードウェア"],"examples":"Tang Nano 9K / W65C02S","kind":["Hardware results and design work","実機検証と設計段階"],"text":["KAGURA-HD documents a Tang Nano 9K and RP2040 carrier. The KAGURA-6502 carrier targets a real W65C02S. Integration simulation is recorded and hardware validation is pending.","KAGURA-HD は Tang Nano 9K と RP2040 を載せたキャリア基板の検証を公開。KAGURA-6502 は実 W65C02S を対象とし、統合シミュレーションの記録があり、実機照合はこれからです。"],"projects":["kagura-hd","kagura-6502"]}
+  ],
+  "demos": [
+    {"name":"xlsxzero","type":"WebAssembly","url":"/xlsxzero/","text":["Convert spreadsheets to Markdown locally.","ブラウザ内で表計算データを Markdown に変換。"]},
+    {"name":"pure-onnx-ocr v0.3.1","type":"WebAssembly","url":"/pure-onnx-ocr/v0.3.1/","text":["Run OCR on an image. Select PP-OCRv5 to use the bundled models.","画像から文字を抽出。同梱モデルを使うには PP-OCRv5 を選択。"]},
+    {"name":"Naginata Trainer / 薙刀式練習","type":"JavaScript","url":"/naginata-trainer/","text":["Practice chorded kana entry with a standard keyboard.","一般的なキーボードで同時打鍵かな入力を練習。"]},
+    {"name":"Naginata Config / 薙刀式設定","type":"WebHID","url":"/naginata-config/","text":["Try editing a sample keymap. Connecting a device requires WebHID.","サンプル配列を編集。実機接続には WebHID 対応ブラウザが必要。"]},
+    {"name":"Prompter / プロンプター","type":"JavaScript","url":"/prompter/","text":["Display scrolling scripts for a live event.","進行用の台本をスクロール表示。"]}
+  ],
+  "ocrArchive": [
+    {"name":"pure-onnx-ocr (original)","url":"/pure-onnx-ocr/"},
+    {"name":"pure-onnx-ocr v0.2.0","url":"/pure-onnx-ocr/v0.2.0/"}
+  ],
+  "research": [
+    {"title":["FPGA video and sound","FPGA の映像と音声"],"text":["Explore the tradeoffs between a tile-based display and a framebuffer on the Tang Nano 9K.","Tang Nano 9K 上でタイル型の映像回路とフレームバッファ型の設計を検討。"],"project":"kagura-hd"},
+    {"title":["Small computers you can inspect","仕組みが見える小型計算機"],"text":["Lumen65 investigates a W65C02S pocket computer. LVB-Sim models its proposed beeper before hardware integration.","Lumen65 は W65C02S を使う小型計算機の設計。LVB-Sim は実機に組み込む前のビーパー音源を検討。"],"project":"lumen65"},
+    {"title":["Inference on your machine","手元の機器で動く推論"],"text":["pure-onnx-ocr uses Rust and WebAssembly to bring document recognition to the browser.","pure-onnx-ocr は Rust と WebAssembly でブラウザ内の文字認識を実装。"],"project":"pure-onnx-ocr"}
+  ]
+}

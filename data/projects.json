@@ -1,0 +1,606 @@
+[
+  {
+    "id": "kagura-hd",
+    "name": "KAGURA-HD",
+    "category": "systems",
+    "description": {
+      "en": "Framebuffer graphics and HDMI audio on Tang Nano 9K, demonstrated on a custom carrier with an RP2040 host.",
+      "ja": "Tang Nano 9K のフレームバッファ型グラフィックスと HDMI 音声。RP2040 と自作キャリア基板で動作を確認。"
+    },
+    "repo": "https://github.com/siska-tech/kagura-hd",
+    "docs": "https://github.com/siska-tech/kagura-hd/blob/main/docs/README.md",
+    "demo": null,
+    "tags": [
+      "FPGA",
+      "RP2040",
+      "MicroPython"
+    ],
+    "status": "hardware",
+    "license": "Apache-2.0",
+    "featured": true,
+    "image": "hd",
+    "release": "v2026.11.23-micropython.1",
+    "video": "https://youtu.be/ocwRtPimfRQ"
+  },
+  {
+    "id": "KotoOS",
+    "name": "KotoOS",
+    "category": "systems",
+    "description": {
+      "en": "A Japanese PDA environment for PicoCalc with a compact bytecode runtime and on-device Japanese input.",
+      "ja": "PicoCalc 向け日本語 PDA 環境。小型のバイトコード実行系と端末内の日本語入力を備える。"
+    },
+    "repo": "https://github.com/siska-tech/KotoOS",
+    "docs": "https://github.com/siska-tech/KotoOS/blob/main/docs/README.md",
+    "demo": null,
+    "tags": [
+      "Rust",
+      "RP2040",
+      "RP2350A"
+    ],
+    "status": "released",
+    "license": "MIT OR Apache-2.0",
+    "featured": true,
+    "image": "koto",
+    "release": "v0.2.0"
+  },
+  {
+    "id": "pure-onnx-ocr",
+    "name": "pure-onnx-ocr",
+    "category": "edge",
+    "description": {
+      "en": "A Rust OCR pipeline for PaddleOCR models, with native, browser and WASI targets.",
+      "ja": "PaddleOCR モデルを Rust で実行する OCR。ネイティブ、ブラウザ、WASI に対応。"
+    },
+    "repo": "https://github.com/siska-tech/pure-onnx-ocr",
+    "docs": "https://github.com/siska-tech/pure-onnx-ocr/blob/develop/examples/web/README.md",
+    "demo": "/pure-onnx-ocr/v0.3.1/",
+    "tags": [
+      "Rust",
+      "ONNX",
+      "WebAssembly"
+    ],
+    "status": "browser",
+    "license": null,
+    "featured": true,
+    "image": "ocr",
+    "release": null
+  },
+  {
+    "id": "xlsxzero",
+    "name": "xlsxzero",
+    "category": "tools",
+    "description": {
+      "en": "Convert spreadsheet data to Markdown using a Rust library or the WebAssembly demo.",
+      "ja": "表計算データを Markdown に変換する Rust ライブラリ。WebAssembly 版も利用できる。"
+    },
+    "repo": "https://github.com/siska-tech/xlsxzero",
+    "docs": null,
+    "demo": "/xlsxzero/",
+    "tags": [
+      "Rust",
+      "WebAssembly",
+      "XLSX"
+    ],
+    "status": "library",
+    "license": "MIT OR Apache-2.0",
+    "featured": true,
+    "image": "xlsx",
+    "release": null
+  },
+  {
+    "id": "kagura",
+    "name": "KAGURA-9",
+    "category": "systems",
+    "description": {
+      "en": "An HDMI video and sound chip on Tang Nano 9K, controlled through a host register window.",
+      "ja": "外部ホストがレジスタ窓から操作する Tang Nano 9K 向け HDMI 映像・音源回路。"
+    },
+    "repo": "https://github.com/siska-tech/kagura",
+    "docs": "https://github.com/siska-tech/kagura/tree/main/docs/",
+    "demo": null,
+    "tags": [
+      "FPGA",
+      "HDMI",
+      "SPI"
+    ],
+    "status": "released",
+    "license": "Apache-2.0",
+    "featured": true,
+    "image": "kagura",
+    "release": "abi0.6-2026-11-12",
+    "video": "https://www.youtube.com/shorts/ZjfHmth6I0A"
+  },
+  {
+    "id": "kagura-6502",
+    "name": "KAGURA-6502",
+    "category": "systems",
+    "description": {
+      "en": "A homebrew 6502 computer. The RTL RC passed integration simulation and awaits W65C02S hardware validation.",
+      "ja": "自作 6502 コンピュータ。RTL の RC は統合シミュレーション済みで W65C02S 実機照合待ち。"
+    },
+    "repo": "https://github.com/siska-tech/kagura-6502",
+    "docs": "https://github.com/siska-tech/kagura-6502/blob/main/docs/boot-and-basic.md",
+    "demo": null,
+    "tags": [
+      "W65C02S",
+      "FPGA",
+      "RTL"
+    ],
+    "status": "pending",
+    "license": null,
+    "featured": true,
+    "image": "6502",
+    "release": null
+  },
+  {
+    "id": "kagura-sdk",
+    "name": "KAGURA SDK",
+    "category": "systems",
+    "description": {
+      "en": "Host drivers and reusable libraries for KAGURA-9 graphics, audio and Japanese text.",
+      "ja": "KAGURA-9 のホストドライバと映像・音声・日本語描画のライブラリ。"
+    },
+    "repo": "https://github.com/siska-tech/kagura-sdk",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "C",
+      "MicroPython",
+      "RP2040"
+    ],
+    "status": "",
+    "license": "Apache-2.0",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "kagura-desktop",
+    "name": "kagura-desktop",
+    "category": "interface",
+    "description": {
+      "en": "A GEM-style desktop for KAGURA-9 with an editor, SKK input and music tracker.",
+      "ja": "KAGURA-9 向け GEM 風デスクトップ。エディタ、SKK 入力、音楽トラッカーを備える。"
+    },
+    "repo": "https://github.com/siska-tech/kagura-desktop",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "C",
+      "MicroPython",
+      "SKK"
+    ],
+    "status": "",
+    "license": "Apache-2.0",
+    "featured": false,
+    "image": "",
+    "release": "wren-research-archive-v1"
+  },
+  {
+    "id": "koto-psram",
+    "name": "koto-psram",
+    "category": "systems",
+    "description": {
+      "en": "A no_std PSRAM driver foundation for PicoCalc-style RP2040 boards.",
+      "ja": "PicoCalc と同様の QPI PSRAM を使う RP2040 向け no_std ドライバ。"
+    },
+    "repo": "https://github.com/siska-tech/koto-psram",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "Rust",
+      "RP2040",
+      "QPI"
+    ],
+    "status": "",
+    "license": "MIT OR Apache-2.0",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "lumen65",
+    "name": "Lumen65",
+    "category": "systems",
+    "description": {
+      "en": "A compact educational computer design with a W65C02S, monochrome LCD and keypad.",
+      "ja": "W65C02S、モノクロ LCD、キーパッドを用いた小型学習用コンピュータの設計。"
+    },
+    "repo": "https://github.com/siska-tech/lumen65",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "W65C02S",
+      "LCD"
+    ],
+    "status": "design",
+    "license": null,
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "LVB-Sim",
+    "name": "LVB-Sim",
+    "category": "retro",
+    "description": {
+      "en": "Simulates a VIA-based beeper and rapid arpeggios for Lumen65.",
+      "ja": "Lumen65 向けの VIA ビーパー音源と高速アルペジオのシミュレーター。"
+    },
+    "repo": "https://github.com/siska-tech/LVB-Sim",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "W65C22S",
+      "Simulation"
+    ],
+    "status": "experimental",
+    "license": "MIT",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "torii-usb",
+    "name": "TORII",
+    "category": "interface",
+    "description": {
+      "en": "A proposed USB HID-to-UART controller for embedded systems without USB host support.",
+      "ja": "USB ホストを持たない組み込み機器向けの USB HID–UART 変換器の提案。"
+    },
+    "repo": "https://github.com/siska-tech/torii-usb",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "USB HID",
+      "UART"
+    ],
+    "status": "design",
+    "license": "MIT",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "DividedKanaKeyboard",
+    "name": "DividedKanaKeyboard",
+    "category": "interface",
+    "description": {
+      "en": "Split keyboard firmware for Naginata-style chorded kana input on Pico W.",
+      "ja": "Pico W で薙刀式の同時打鍵かな入力を行う左右分割キーボードのファームウェア。"
+    },
+    "repo": "https://github.com/siska-tech/DividedKanaKeyboard",
+    "docs": null,
+    "demo": "/naginata-trainer/",
+    "tags": [
+      "Rust",
+      "Pico W",
+      "薙刀式"
+    ],
+    "status": "",
+    "license": "MIT OR Apache-2.0",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "KazeNhanh",
+    "name": "KazeNhanh",
+    "category": "edge",
+    "description": {
+      "en": "Summarize and visualize documentation using Git changes and lightweight inference.",
+      "ja": "Git の差分と軽量推論で文書を要約・可視化する Rust ライブラリ。"
+    },
+    "repo": "https://github.com/siska-tech/KazeNhanh",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "Rust",
+      "RAG",
+      "Git"
+    ],
+    "status": "",
+    "license": "MIT",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "KazeNhanh-WindLog-Demo",
+    "name": "WindLog Analyzer",
+    "category": "edge",
+    "description": {
+      "en": "A miniature wind-turbine log analysis example for KazeNhanh.",
+      "ja": "KazeNhanh を使った風車ログ分析のサンプル。"
+    },
+    "repo": "https://github.com/siska-tech/KazeNhanh-WindLog-Demo",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "Rust",
+      "CLI"
+    ],
+    "status": "",
+    "license": null,
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "pure-jeff",
+    "name": "pure-jeff",
+    "category": "edge",
+    "description": {
+      "en": "Unofficial Rust inference for the Jeff decision model on native and WebAssembly targets.",
+      "ja": "Jeff 判断モデルの非公式 Rust 推論実装。ネイティブと WebAssembly に対応。"
+    },
+    "repo": "https://github.com/siska-tech/pure-jeff",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "Rust",
+      "Candle",
+      "WebAssembly"
+    ],
+    "status": "released",
+    "license": "Apache-2.0",
+    "featured": false,
+    "image": "",
+    "release": "v0.2.0"
+  },
+  {
+    "id": "tract",
+    "name": "tract",
+    "category": "edge",
+    "description": {
+      "en": "Fork of the tract inference toolkit for ONNX and TensorFlow models.",
+      "ja": "ONNX・TensorFlow 向け推論ツールキット tract のフォーク。"
+    },
+    "repo": "https://github.com/siska-tech/tract",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "Rust",
+      "ONNX",
+      "TensorFlow"
+    ],
+    "status": "fork",
+    "license": "MIT OR Apache-2.0",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "koto-tls",
+    "name": "koto-tls",
+    "category": "systems",
+    "description": {
+      "en": "Fork of Embedded-TLS, a TLS 1.3 implementation for embedded Rust.",
+      "ja": "組み込み Rust 向け TLS 1.3 実装 Embedded-TLS のフォーク。"
+    },
+    "repo": "https://github.com/siska-tech/koto-tls",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "Rust",
+      "TLS"
+    ],
+    "status": "fork",
+    "license": "Apache-2.0",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "micropython",
+    "name": "MicroPython",
+    "category": "systems",
+    "description": {
+      "en": "Fork of MicroPython for microcontrollers and constrained systems.",
+      "ja": "マイコンなど向けの Python 実装 MicroPython のフォーク。"
+    },
+    "repo": "https://github.com/siska-tech/micropython",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "C",
+      "MicroPython"
+    ],
+    "status": "fork",
+    "license": "MIT",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "CSD_renderer",
+    "name": "CSD Renderer",
+    "category": "tools",
+    "description": {
+      "en": "Render declarative CSD diagrams to SVG or PNG.",
+      "ja": "宣言的な CSD 形式の図表を SVG または PNG に描画。"
+    },
+    "repo": "https://github.com/siska-tech/CSD_renderer",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "YAML",
+      "SVG",
+      "ELK"
+    ],
+    "status": "",
+    "license": "MIT",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "hienmark",
+    "name": "HienMark",
+    "category": "tools",
+    "description": {
+      "en": "A local-first task editor that works with files on disk.",
+      "ja": "手元のファイルを使うローカルファーストのタスクエディター。"
+    },
+    "repo": "https://github.com/siska-tech/hienmark",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "Markdown",
+      "Local files"
+    ],
+    "status": "released",
+    "license": "MIT",
+    "featured": false,
+    "image": "",
+    "release": "v0.2.0"
+  },
+  {
+    "id": "tiemora",
+    "name": "Tiemora",
+    "category": "tools",
+    "description": {
+      "en": "A catalog-first storefront, booking and inventory project for small businesses in Vietnam.",
+      "ja": "ベトナムの小規模事業者向けカタログ・予約・在庫管理基盤。"
+    },
+    "repo": "https://github.com/siska-tech/tiemora",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "Cloudflare",
+      "Catalog"
+    ],
+    "status": "",
+    "license": "MIT",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "zerogit",
+    "name": "zerogit",
+    "category": "tools",
+    "description": {
+      "en": "A lightweight Git client library in Rust with a small dependency footprint.",
+      "ja": "依存を抑えた軽量な Pure Rust の Git クライアントライブラリ。"
+    },
+    "repo": "https://github.com/siska-tech/zerogit",
+    "docs": "https://docs.rs/zerogit",
+    "demo": null,
+    "tags": [
+      "Rust",
+      "Git"
+    ],
+    "status": "released",
+    "license": "Apache-2.0",
+    "featured": false,
+    "image": "",
+    "release": "v0.10.0"
+  },
+  {
+    "id": "py6502emu",
+    "name": "py6502emu",
+    "category": "retro",
+    "description": {
+      "en": "A W65C02S emulator with cycle accounting and debugging tools.",
+      "ja": "サイクル計測とデバッグ機能を備えた Python 製 W65C02S エミュレーター。"
+    },
+    "repo": "https://github.com/siska-tech/py6502emu",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "Python",
+      "W65C02S"
+    ],
+    "status": "",
+    "license": "MIT",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "pyasm6502",
+    "name": "pyasm6502",
+    "category": "retro",
+    "description": {
+      "en": "An ACME-compatible assembler for 6502 code in Python.",
+      "ja": "Python 製の ACME 互換 6502 アセンブラ。"
+    },
+    "repo": "https://github.com/siska-tech/pyasm6502",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "Python",
+      "6502"
+    ],
+    "status": "",
+    "license": "MIT",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "pypsgemu",
+    "name": "PyPSGEmu",
+    "category": "retro",
+    "description": {
+      "en": "A Python emulator for the AY-3-8910 sound generator.",
+      "ja": "AY-3-8910 PSG を再現する Python エミュレーター。"
+    },
+    "repo": "https://github.com/siska-tech/pypsgemu",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "Python",
+      "AY-3-8910"
+    ],
+    "status": "",
+    "license": "MIT",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "pyYMplay",
+    "name": "pyYMplay",
+    "category": "retro",
+    "description": {
+      "en": "A player for YM chiptune music files.",
+      "ja": "YM 形式のチップチューン音楽プレーヤー。"
+    },
+    "repo": "https://github.com/siska-tech/pyYMplay",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "Python",
+      "YM"
+    ],
+    "status": "",
+    "license": "MIT",
+    "featured": false,
+    "image": "",
+    "release": null
+  },
+  {
+    "id": "ym_parser",
+    "name": "pyYMparser",
+    "category": "retro",
+    "description": {
+      "en": "A Python library for reading YM chiptune files.",
+      "ja": "YM チップチューン形式を読み込む Python ライブラリ。"
+    },
+    "repo": "https://github.com/siska-tech/ym_parser",
+    "docs": null,
+    "demo": null,
+    "tags": [
+      "Python",
+      "YM"
+    ],
+    "status": "",
+    "license": "MIT",
+    "featured": false,
+    "image": "",
+    "release": null
+  }
+]

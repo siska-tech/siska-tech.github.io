@@ -1,0 +1,114 @@
+{
+  "kagura-hd": {
+    "stars": 0,
+    "updated": "2026-11-23"
+  },
+  "KotoOS": {
+    "stars": 15,
+    "updated": "2026-07-21"
+  },
+  "pure-onnx-ocr": {
+    "stars": 23,
+    "updated": "2026-10-22"
+  },
+  "xlsxzero": {
+    "stars": 0,
+    "updated": "2025-11-21"
+  },
+  "kagura": {
+    "stars": 2,
+    "updated": "2026-11-13"
+  },
+  "kagura-6502": {
+    "stars": 0,
+    "updated": "2026-11-13"
+  },
+  "kagura-sdk": {
+    "stars": 0,
+    "updated": "2026-11-12"
+  },
+  "kagura-desktop": {
+    "stars": 0,
+    "updated": "2026-11-13"
+  },
+  "koto-psram": {
+    "stars": 0,
+    "updated": "2026-06-28"
+  },
+  "lumen65": {
+    "stars": 0,
+    "updated": "2026-05-20"
+  },
+  "LVB-Sim": {
+    "stars": 0,
+    "updated": "2026-05-28"
+  },
+  "torii-usb": {
+    "stars": 0,
+    "updated": "2026-11-08"
+  },
+  "DividedKanaKeyboard": {
+    "stars": 0,
+    "updated": "2026-06-13"
+  },
+  "KazeNhanh": {
+    "stars": 0,
+    "updated": "2026-10-06"
+  },
+  "KazeNhanh-WindLog-Demo": {
+    "stars": 0,
+    "updated": "2025-11-09"
+  },
+  "pure-jeff": {
+    "stars": 0,
+    "updated": "2026-10-21"
+  },
+  "tract": {
+    "stars": 0,
+    "updated": "2026-10-13"
+  },
+  "koto-tls": {
+    "stars": 0,
+    "updated": "2026-07-31"
+  },
+  "micropython": {
+    "stars": 0,
+    "updated": "2026-10-28"
+  },
+  "CSD_renderer": {
+    "stars": 0,
+    "updated": "2025-11-07"
+  },
+  "hienmark": {
+    "stars": 2,
+    "updated": "2025-11-03"
+  },
+  "tiemora": {
+    "stars": 0,
+    "updated": "2026-10-27"
+  },
+  "zerogit": {
+    "stars": 1,
+    "updated": "2026-10-08"
+  },
+  "py6502emu": {
+    "stars": 0,
+    "updated": "2025-10-04"
+  },
+  "pyasm6502": {
+    "stars": 0,
+    "updated": "2025-10-04"
+  },
+  "pypsgemu": {
+    "stars": 0,
+    "updated": "2025-10-04"
+  },
+  "pyYMplay": {
+    "stars": 0,
+    "updated": "2025-10-04"
+  },
+  "ym_parser": {
+    "stars": 0,
+    "updated": "2025-10-04"
+  }
+}
