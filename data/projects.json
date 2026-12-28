@@ -45,6 +45,28 @@
     "release": "v0.2.0"
   },
   {
+    "id": "LittleIME",
+    "name": "LittleIME",
+    "category": "interface",
+    "description": {
+      "en": "A small Japanese input method engine in Rust for microcontrollers and browsers. The demo converts text inside the page.",
+      "ja": "マイコンとブラウザで動く Rust 製の小型日本語入力エンジン。デモの変換はページの中だけで行う。"
+    },
+    "repo": "https://github.com/siska-tech/LittleIME",
+    "docs": "https://github.com/siska-tech/LittleIME#readme",
+    "demo": "/littleime/",
+    "tags": [
+      "Rust",
+      "WebAssembly",
+      "RP2350"
+    ],
+    "status": "released",
+    "license": "MIT OR Apache-2.0",
+    "featured": true,
+    "image": "ime",
+    "release": "v0.1.0"
+  },
+  {
     "id": "pure-onnx-ocr",
     "name": "pure-onnx-ocr",
     "category": "edge",

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'sha256-nhBUhIehGAa8gwYtK3jJQet98V6orF42IL/rgfIfIuw=' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LittleIME: Japanese input in your browser</title>
+<meta name="description" content="Demo of a small Japanese input engine that runs entirely in the browser.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./assets/83b9a4713c6507451f5ef911cf156579158a42347ff3f6fe8272f7115547c1b6.css">
+<link rel="preload" as="fetch" crossorigin href="./assets/dbf0ff08ca913523f125fc3a6fab5e24f72fba9db24def1af41791fed15da6ed.wasm">
+<link rel="preload" as="fetch" crossorigin href="./assets/3ebc3c08e7abea9021759328f84ec48c6fc0c050b1ad0f24d657cda6c3e71f95.bin">
+<link rel="preload" as="fetch" crossorigin href="./assets/8bcc8efa0018eb79e7f4e095843ed0f84670d93d49bdf9365495a70e88f03631.bin">
+<link rel="preload" as="fetch" crossorigin href="./assets/7832961f1c3b6e05a4ed2a2ffea8423c07c17ca0fbb5c160d4e27185243abf1e.bin">
+<link rel="modulepreload" href="./assets/36b8d1dcfa4e9308631dd1305f28f37d9c46fefb3a71d46a00ba9355bd230911.js">
+<link rel="modulepreload" href="./assets/ccb32dba57d8195040b554b29bd14cb8a802eb0aaee634c1dc404874d1e24c46.js">
+<link rel="modulepreload" href="./assets/56de1b1f51c4eaa565d9e46e99593d62ca792391453a7bf4d49d18ea04146fa7.js">
+<link rel="modulepreload" href="./assets/915a469ab6aa945e2f631e12bc9fd46db62e60c493f8edc69a296529f4b8308a.js">
+<body data-profile="standard">
+<header>
+  <div class="top">
+    <h1>LittleIME</h1>
+    <nav class="languages" aria-label="Language"><a href="./index.html" lang="ja">日本語</a> <a href="./index-en.html" lang="en" aria-current="page">English</a></nav>
+  </div>
+  <p class="lead">A small Japanese input engine written in Rust. It converts inside this page. What you type is not sent anywhere.</p>
+  <nav class="pages" aria-label="Kind of page"><a href="./index-en.html" aria-current="page">Standard</a> <a href="./simple-en.html">Simple</a> <a href="./enterprise-en.html">Business form</a></nav>
+</header>
+<main>
+  <section id="dictionary-box" aria-labelledby="dictionary-title">
+    <h2 id="dictionary-title">Dictionary</h2>
+    <div class="bar" id="dictionaries" role="group" aria-labelledby="dictionary-title">
+      <button type="button" data-dictionary="lite" aria-pressed="false" disabled>Lite (100,000 entries)</button>
+      <button type="button" data-dictionary="full" aria-pressed="false" disabled>Full (500,000 entries)</button>
+    </div>
+    <p id="readiness" role="status">Starting. You can already type.</p>
+    <div id="loading" hidden><progress id="progress" aria-label="Loading the dictionary" max="1" value="0"></progress> <span id="loaded"></span></div>
+    <button type="button" id="retry" hidden>Load again</button>
+  </section>
+  <form id="writing" autocomplete="off">
+    <p id="keyboard-help">Turn off the Japanese input of your system and type romaji. <kbd>Space</kbd> converts, <kbd>Enter</kbd> confirms, <kbd>Esc</kbd> cancels.</p>
+    <div class="bar" id="profiles" role="group" aria-label="Input mode">
+      <button type="button" data-mode="contextual" aria-pressed="true">Kana and kanji</button>
+      <button type="button" data-mode="hiragana" aria-pressed="false">Hiragana</button>
+      <button type="button" data-mode="katakana" aria-pressed="false">Katakana</button>
+      <button type="button" data-mode="ascii" aria-pressed="false">English</button>
+    </div>
+    <label for="message">Text</label>
+    <textarea id="message" name="message" rows="6" data-ime-mode="contextual" data-ime-dictionary="default"
+      spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="keyboard-help"></textarea>
+    <div class="bar" id="writing-actions">
+      <button type="button" id="convert">Convert</button>
+      <button type="button" id="confirm">Confirm</button>
+      <button type="button" id="cancel">Cancel</button>
+      <button type="button" id="undo">Undo</button>
+      <button type="button" id="clear">Clear all</button>
+      <button type="button" id="copy">Copy</button>
+    </div>
+    <h2 id="examples-title">Examples</h2>
+    <div class="bar" id="examples" role="group" aria-labelledby="examples-title"><button type="button" lang="ja" data-keys="kyouhaiitenkidesu">今日はいい天気です</button>
+      <button type="button" lang="ja" data-keys="nihongowonyuuryokusuru">日本語を入力する</button>
+      <button type="button" lang="ja" data-keys="ashitanoasa、denshadeiku">明日の朝、電車で行く</button>
+      <button type="button" lang="ja" data-keys="atarashiijishowotsukattebunshouwokaku">新しい辞書を使って文章を書く</button></div>
+    <details id="kana-board">
+      <summary>Kana keyboard</summary>
+      <div class="bar" id="kana-keys"></div>
+    </details>
+    <details id="shortcuts">
+      <summary>Keys</summary>
+      <div class="table"><table><tr><td><kbd>Space</kbd>, <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>1</kbd> to <kbd>5</kbd></td><td>Choose a candidate</td></tr><tr><td><kbd>Page Up</kbd> <kbd>Page Down</kbd></td><td>Next or previous page of candidates</td></tr><tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Move between clauses while converting</td></tr><tr><td><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></td><td>Change where a clause ends</td></tr><tr><td><kbd>Shift</kbd> + <kbd>Enter</kbd></td><td>Confirm up to the selected clause</td></tr><tr><td><kbd>F6</kbd>, <kbd>F7</kbd></td><td>Show as hiragana or katakana</td></tr></table></div>
+    </details>
+  </form>
+  <form id="business" autocomplete="off" hidden>
+    <h2>Business form</h2>
+    <p>Each field has its own way of typing. Please use invented data. The check stays in this page and nothing is submitted.</p>
+    <div class="form-grid">
+      <div><label for="customer-code">Customer code (ASCII)</label><input id="customer-code" name="code" data-ime-mode="ascii" pattern="[A-Za-z0-9\-]+" maxlength="20" required></div>
+      <div><label for="customer">Name</label><input id="customer" name="name" data-ime-mode="contextual" data-ime-dictionary="default" maxlength="60" required></div>
+      <div><label for="furigana">Name in katakana</label><input id="furigana" name="furigana" data-ime-mode="katakana" pattern="[ァ-ヺー・\s]+" maxlength="60" required></div>
+      <div><label for="postal">Postal code (7 digits)</label><input id="postal" name="postal" data-ime-mode="numeric" inputmode="numeric" pattern="[0-9]{7}" maxlength="7" required></div>
+      <div><label for="address">Address</label><input id="address" name="address" data-ime-mode="contextual" data-ime-dictionary="default" maxlength="120" required></div>
+      <div><label for="quantity">Quantity (digits)</label><input id="quantity" name="quantity" data-ime-mode="numeric" inputmode="numeric" pattern="[0-9]{1,8}" maxlength="8" required></div>
+    </div>
+    <button type="submit">Check the form</button> <output id="form-result" aria-live="polite"></output>
+  </form>
+  
+  <section>
+    <h2>Size and accuracy of the dictionaries</h2>
+    <div class="table"><table>
+      <tr><th>Dictionary</th><th class="number">Entries</th><th class="number">Download</th><th class="number">Unpacked</th></tr>
+      <tr><td>Lite</td><td class="number">100,000</td><td class="number">2.9 MB</td><td class="number">4.9 MB</td></tr>
+      <tr><td>Full</td><td class="number">500,000</td><td class="number">10.0 MB</td><td class="number">19.8 MB</td></tr>
+    </table></div>
+    <p>An entry is a reading, a spelling and a word class. The page loads Lite at first, and Full only when you choose it. In a development test with 100 sentences, the first candidate matched the reference in 32 sentences with Lite and 45 with Full. Some of the readings in that test have not been checked by a person.</p>
+    <p>The dictionaries are made from the open-source dictionary of Mozc. They are not the dictionary of Google Japanese Input.</p>
+  </section>
+  <section>
+    <h2>It also runs on a small device</h2>
+    <p>The same engine provides Japanese input in LittleDOʳS, the author's own environment for the PicoCalc, a handheld with an RP2350. The dictionary there is a small one of 262,106 bytes on an SD card, not one of those on this page. The author uses it on the device and finds typing Japanese comfortable.</p>
+    <p>Measured on the device (median), from the moment Japanese input is turned on: ready for typing after 54 ms, first letter after 110 ms, first conversion after 526 ms.</p>
+    <p>Not verified yet: it has not been run on RP2040 hardware. The next, smaller build of the device engine has been tested only on a CPU model. On the device, the end of a clause cannot always be moved in short sentences.</p>
+  </section>
+  <section>
+    <h2>What works</h2>
+    <ul>
+      <li>Automatic tests passed in Chromium, Firefox and WebKit on a PC. Safari itself, iPhones and Android phones have not been tried.</li>
+      <li>On a phone, use the kana keyboard on the Standard and Simple pages. Text from the phone's own keyboard cannot be converted. The business form is meant for a PC.</li>
+      <li>There is no learning and no user dictionary.</li>
+      <li>Your text is gone when you close the page.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>LittleIME 0.1.0 · <a href="https://github.com/siska-tech/LittleIME">GitHub</a> · <a href="./licenses-en.html">Licenses</a></p>
+</footer>
+<script id="ime-assets" type="application/json">{"wasm":{"url":"./assets/dbf0ff08ca913523f125fc3a6fab5e24f72fba9db24def1af41791fed15da6ed.wasm","sha256":"dbf0ff08ca913523f125fc3a6fab5e24f72fba9db24def1af41791fed15da6ed","bytes":211722},"composer":{"url":"./assets/3ebc3c08e7abea9021759328f84ec48c6fc0c050b1ad0f24d657cda6c3e71f95.bin","sha256":"3ebc3c08e7abea9021759328f84ec48c6fc0c050b1ad0f24d657cda6c3e71f95","bytes":17486},"models":{"starter":{"name":"starter","lex":{"url":"./assets/8bcc8efa0018eb79e7f4e095843ed0f84670d93d49bdf9365495a70e88f03631.bin","sha256":"8b42fb6f8d453cbdc378bffc11522f6bce1406c1708dfef02c3cf9e1aebb1cdc","gzip":true,"bytes":20763,"transfer":12367},"conn":{"url":"./assets/7832961f1c3b6e05a4ed2a2ffea8423c07c17ca0fbb5c160d4e27185243abf1e.bin","sha256":"b88365150e225c75a17063a2144d602b781ccadb0ebe1e295fdbb29830e7bf54","gzip":true,"bytes":48837,"transfer":34116}},"lite":{"name":"lite","lex":{"url":"./assets/b72440b185d8d0b10fd4de034b25d91e6a7783a9b2b407238d587beedf860221.bin","sha256":"3b743d3ddcc817b3f1fedf333e8c44b221150925a2d3bf47dedced7a8c0f987e","gzip":true,"bytes":3429170,"transfer":1656154},"conn":{"url":"./assets/fa4dfdb0ba478ea203cbaed3ce954ef7b69cf3d191199a5485368c26985801b8.bin","sha256":"47dd523a5e760b5bf86ab4c4ecb922ad8a426af6cddf5ffc8efebbf446eaa44a","gzip":true,"bytes":1480417,"transfer":1243018}},"full":{"name":"full","lex":{"url":"./assets/ce8dccbdb6ed178a05ff475982549edcb66e83f11283158f328e3a35e881280b.bin","sha256":"debfb8e3bf5f5d12e6df16efb11b41a6f53fc83791c45fa113f5c6da68e79dc5","gzip":true,"bytes":17430684,"transfer":8145577},"conn":{"url":"./assets/3f18038ebe45d4c98f6216cc50914d0289dd777122f1f94eb5566eaacafd913d.bin","sha256":"96fdeec5f4bcf3097e7ca1663a6c2b6766ecbedd0539c25eedb3f874f2d4ae4c","gzip":true,"bytes":2353581,"transfer":1879570}}}}</script>
+<script id="ime-messages" type="application/json">{"description":"Demo of a small Japanese input engine that runs entirely in the browser.","languages":"Language","pages":"Kind of page","lead":"A small Japanese input engine written in Rust. It converts inside this page. What you type is not sent anywhere.","dictionary":"Dictionary","lite":"Lite (100,000 entries)","full":"Full (500,000 entries)","starting":"Starting. You can already type.","progress":"Loading the dictionary","retry":"Load again","loading":"Loading {name}.","ready":"Ready. Using {name}.","waiting":"The new dictionary starts when you confirm the current text.","failed":"{name} could not be loaded. You can keep typing.","old":"This browser is too old to open {name}.","unavailable":"LittleIME could not start. Normal typing in the browser still works.","help":"Turn off the Japanese input of your system and type romaji. [Space] converts, [Enter] confirms, [Esc] cancels.","simpleHelp":"Enter kana, press Convert, then press Confirm.","mode":"Input mode","kanji":"Kana and kanji","hiragana":"Hiragana","katakana":"Katakana","ascii":"English","text":"Text","convert":"Convert","confirm":"Confirm","cancel":"Cancel","undo":"Undo","clear":"Clear all","copy":"Copy","examples":"Examples","board":"Kana keyboard","deleteOne":"Delete one character","shortcuts":"Keys","nothingToUndo":"There is nothing to undo.","copied":"Copied.","selected":"The text is selected. Press Ctrl+C to copy it.","business":"Business form","fiction":"Each field has its own way of typing. Please use invented data. The check stays in this page and nothing is submitted.","code":"Customer code (ASCII)","name":"Name","furigana":"Name in katakana","postal":"Postal code (7 digits)","address":"Address","quantity":"Quantity (digits)","check":"Check the form","valid":"The form is valid.","licenses":"Licenses","入力先が変わりました。復旧用の文字を確認してください。":"The text field has changed. Check the recovery text.","入力の上限です。確定してから入力を続けてください。":"This is as long as it gets. Confirm the text before you go on.","辞書を準備しています。読みは保持しています。確定でかなを入力できます。":"The dictionary is still loading. Your text is kept. Confirm to insert it as kana.","文字数の上限を超えています。":"The text is too long for this field.","復旧用の文字":"Recovery text","復旧用の文字を選択":"Select the recovery text","保留中の入力を破棄":"Discard the pending text","入力先が変わりました。復旧用の文字をコピーできます。":"The text field has changed. You can copy the recovery text.","確定できませんでした。再試行できます。":"The text could not be confirmed. You can try again.","確定を再試行":"Try again","候補を表示":"More candidates","変換候補":"Candidates","候補が限られています。読みを短くして試せます。":"Not all candidates were searched. Try a shorter text.","前のページ":"Previous page","次のページ":"Next page","固定解除":"Unlock","固定":"Lock","文節操作":"Clauses","縮める":"Shorten","伸ばす":"Lengthen","{text} まで確定":"Confirm up to {text}"}</script>
+<script>
+  // Runs before the engine is there. The browser owns the fields, so typing
+  // works at once. A short, untouched ASCII draft is handed to the engine later.
+  const early = window.early = { fields: new Map(), controller: new AbortController() };
+  const signal = early.controller.signal;
+  const form = window.demoForm = document.querySelector("form:not([hidden])");
+  for (const field of form.querySelectorAll('[data-ime-mode="contextual"], [data-ime-mode="katakana"]')) {
+    const state = { eligible: !field.value, composing: false, observed: "" };
+    early.fields.set(field, state);
+    field.addEventListener("compositionstart", () => { state.eligible = false; state.composing = true; }, { signal });
+    field.addEventListener("compositionend", () => { state.composing = false; }, { signal });
+    field.addEventListener("beforeinput", event => {
+      if (!event.isTrusted || field.value !== state.observed) state.eligible = false;
+    }, { signal });
+    field.addEventListener("input", event => {
+      if (field.value.length > 64 || event.isComposing ||
+          !["insertText", "deleteContentBackward", "deleteContentForward"].includes(event.inputType)) state.eligible = false;
+      state.observed = state.eligible ? field.value : "";
+    }, { signal });
+    field.addEventListener("keydown", event => {
+      if (state.composing || event.isComposing || event.keyCode === 229) return;
+      if (event.key === "Enter") state.eligible = false;
+      if (event.key === " " && field.value && state.eligible && !event.ctrlKey && !event.altKey && !event.metaKey) event.preventDefault();
+    }, { signal });
+  }
+  form.addEventListener("submit", event => event.preventDefault(), { signal });
+</script>
+<script type="module" src="./assets/6be3893c3edc9ccc1a24a15044533ce1baca3242f070b77cc346b10bb264a022.js"></script>
+</html>

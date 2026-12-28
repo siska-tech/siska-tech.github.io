@@ -23,6 +23,7 @@ const link = (url, label, attributes = '') => `<a href="${escape(url)}"${attribu
 const diagrams = {
   hd: ['RP2040', 'SPI / QSPI', 'FPGA', 'HDMI'],
   koto: ['Koto', 'Bytecode', 'Koto VM', 'PicoCalc'],
+  ime: ['Romaji', 'Kana', 'Dictionary', 'Kanji'],
   ocr: ['Image', 'Detection', 'Recognition', 'Text'],
   xlsx: ['XLSX', 'Rust / WASM', 'Markdown'],
   '6502': ['W65C02S', 'FPGA', 'PSRAM']

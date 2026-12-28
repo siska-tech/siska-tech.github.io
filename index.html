@@ -56,6 +56,13 @@
     </div>
   </article>
 <article class="feature">
+    <div class="feature-art"><ol class="diagram" aria-label="LittleIME"><li>Romaji</li><li>Kana</li><li>Dictionary</li><li>Kanji</li></ol></div>
+    <div class="feature-body"><span class="status">Release available</span><h3>LittleIME</h3>
+      <p>A small Japanese input method engine in Rust for microcontrollers and browsers. The demo converts text inside the page.</p><ul class="tags"><li>Rust</li><li>WebAssembly</li><li>RP2350</li></ul>
+      <div class="actions"><a href="https://github.com/siska-tech/LittleIME" aria-label="LittleIME GitHub">GitHub ↗</a><a href="https://github.com/siska-tech/LittleIME#readme">Docs ↗</a><a href="https://github.com/siska-tech/LittleIME/releases/tag/v0.1.0">Release ↗</a><a href="./littleime/">Demo ↗</a></div>
+    </div>
+  </article>
+<article class="feature">
     <div class="feature-art"><ol class="diagram" aria-label="pure-onnx-ocr"><li>Image</li><li>Detection</li><li>Recognition</li><li>Text</li></ol></div>
     <div class="feature-body"><span class="status">Browser build available</span><h3>pure-onnx-ocr</h3>
       <p>A Rust OCR pipeline for PaddleOCR models, with native, browser and WASI targets.</p><ul class="tags"><li>Rust</li><li>ONNX</li><li>WebAssembly</li></ul>
@@ -115,7 +122,7 @@
         <label>Category<select id="category"><option value="">All categories</option>
           <option value="systems">Computing Systems</option><option value="edge">AI & Edge Computing</option><option value="tools">Productivity & Developer Tools</option><option value="interface">Human Interface & Language</option><option value="retro">Retro Computing & Archives</option>
         </select></label>
-        <p role="status" data-count data-format="{count} projects">28 projects</p>
+        <p role="status" data-count data-format="{count} projects">29 projects</p>
       </div>
       <p data-empty hidden>No matching projects.</p>
       <section class="catalog-group" data-project-group>
@@ -281,7 +288,15 @@
     </ul></section>
 <section class="catalog-group" data-project-group>
     <h3><img src="./assets/icon-interface.svg" alt="" width="30" height="30" loading="lazy">Human Interface & Language</h3><ul class="project-list">
-      <li data-project="interface" id="project-kagura-desktop">
+      <li data-project="interface" id="project-LittleIME">
+        <div><h4><a href="https://github.com/siska-tech/LittleIME">LittleIME ↗</a></h4><p>A small Japanese input method engine in Rust for microcontrollers and browsers. The demo converts text inside the page.</p><ul class="tags"><li>Rust</li><li>WebAssembly</li><li>RP2350</li></ul></div>
+        <div class="project-meta"><span class="status">Release available</span>
+          <span>MIT OR Apache-2.0</span>
+
+
+          <a href="https://github.com/siska-tech/LittleIME#readme">Docs ↗</a>
+        </div></li>
+<li data-project="interface" id="project-kagura-desktop">
         <div><h4><a href="https://github.com/siska-tech/kagura-desktop">kagura-desktop ↗</a></h4><p>A GEM-style desktop for KAGURA-9 with an editor, SKK input and music tracker.</p><ul class="tags"><li>C</li><li>MicroPython</li><li>SKK</li></ul></div>
         <div class="project-meta">
           <span>Apache-2.0</span>
@@ -360,7 +375,7 @@
     </section>
     <section class="band panel" id="playground" aria-labelledby="play-heading"><div class="wrap">
       <div class="section-head"><h2 id="play-heading">Playground</h2><p>Try the browser tools. Some interfaces are in Japanese.</p></div>
-      <ul class="demo-list"><li><a href="./xlsxzero/"><div><strong>xlsxzero</strong><p>Convert spreadsheets to Markdown locally.</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="./pure-onnx-ocr/v0.3.1/"><div><strong>pure-onnx-ocr v0.3.1</strong><p>Run OCR on an image. Select PP-OCRv5 to use the bundled models.</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="./naginata-trainer/"><div><strong>Naginata Trainer / 薙刀式練習</strong><p>Practice chorded kana entry with a standard keyboard.</p></div><span class="demo-type">JavaScript</span><span aria-hidden="true">↗</span></a></li><li><a href="./naginata-config/"><div><strong>Naginata Config / 薙刀式設定</strong><p>Try editing a sample keymap. Connecting a device requires WebHID.</p></div><span class="demo-type">WebHID</span><span aria-hidden="true">↗</span></a></li><li><a href="./prompter/"><div><strong>Prompter / プロンプター</strong><p>Display scrolling scripts for a live event.</p></div><span class="demo-type">JavaScript</span><span aria-hidden="true">↗</span></a></li></ul>
+      <ul class="demo-list"><li><a href="./littleime/"><div><strong>LittleIME</strong><p>Type Japanese without an input method of your own. Your text stays in the page.</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="./xlsxzero/"><div><strong>xlsxzero</strong><p>Convert spreadsheets to Markdown locally.</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="./pure-onnx-ocr/v0.3.1/"><div><strong>pure-onnx-ocr v0.3.1</strong><p>Run OCR on an image. Select PP-OCRv5 to use the bundled models.</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="./naginata-trainer/"><div><strong>Naginata Trainer / 薙刀式練習</strong><p>Practice chorded kana entry with a standard keyboard.</p></div><span class="demo-type">JavaScript</span><span aria-hidden="true">↗</span></a></li><li><a href="./naginata-config/"><div><strong>Naginata Config / 薙刀式設定</strong><p>Try editing a sample keymap. Connecting a device requires WebHID.</p></div><span class="demo-type">WebHID</span><span aria-hidden="true">↗</span></a></li><li><a href="./prompter/"><div><strong>Prompter / プロンプター</strong><p>Display scrolling scripts for a live event.</p></div><span class="demo-type">JavaScript</span><span aria-hidden="true">↗</span></a></li></ul>
       <details class="demo-archive"><summary>Earlier OCR builds</summary><ul>
         <li><a href="./pure-onnx-ocr/">pure-onnx-ocr (original)</a></li><li><a href="./pure-onnx-ocr/v0.2.0/">pure-onnx-ocr v0.2.0</a></li>
       </ul></details>

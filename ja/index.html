@@ -56,6 +56,13 @@
     </div>
   </article>
 <article class="feature">
+    <div class="feature-art"><ol class="diagram" aria-label="LittleIME"><li>Romaji</li><li>Kana</li><li>Dictionary</li><li>Kanji</li></ol></div>
+    <div class="feature-body"><span class="status">リリースあり</span><h3>LittleIME</h3>
+      <p>マイコンとブラウザで動く Rust 製の小型日本語入力エンジン。デモの変換はページの中だけで行う。</p><ul class="tags"><li>Rust</li><li>WebAssembly</li><li>RP2350</li></ul>
+      <div class="actions"><a href="https://github.com/siska-tech/LittleIME" aria-label="LittleIME GitHub">GitHub ↗</a><a href="https://github.com/siska-tech/LittleIME#readme">資料 ↗</a><a href="https://github.com/siska-tech/LittleIME/releases/tag/v0.1.0">リリース ↗</a><a href="../littleime/">デモ ↗</a></div>
+    </div>
+  </article>
+<article class="feature">
     <div class="feature-art"><ol class="diagram" aria-label="pure-onnx-ocr"><li>Image</li><li>Detection</li><li>Recognition</li><li>Text</li></ol></div>
     <div class="feature-body"><span class="status">ブラウザ版あり</span><h3>pure-onnx-ocr</h3>
       <p>PaddleOCR モデルを Rust で実行する OCR。ネイティブ、ブラウザ、WASI に対応。</p><ul class="tags"><li>Rust</li><li>ONNX</li><li>WebAssembly</li></ul>
@@ -115,7 +122,7 @@
         <label>カテゴリ<select id="category"><option value="">すべてのカテゴリ</option>
           <option value="systems">コンピューティング基盤</option><option value="edge">AI・エッジコンピューティング</option><option value="tools">実用・開発ツール</option><option value="interface">入力・言語</option><option value="retro">レトロコンピューティング</option>
         </select></label>
-        <p role="status" data-count data-format="{count} 件">28 件</p>
+        <p role="status" data-count data-format="{count} 件">29 件</p>
       </div>
       <p data-empty hidden>条件に一致するプロジェクトはありません。</p>
       <section class="catalog-group" data-project-group>
@@ -281,7 +288,15 @@
     </ul></section>
 <section class="catalog-group" data-project-group>
     <h3><img src="../assets/icon-interface.svg" alt="" width="30" height="30" loading="lazy">入力・言語</h3><ul class="project-list">
-      <li data-project="interface" id="project-kagura-desktop">
+      <li data-project="interface" id="project-LittleIME">
+        <div><h4><a href="https://github.com/siska-tech/LittleIME">LittleIME ↗</a></h4><p>マイコンとブラウザで動く Rust 製の小型日本語入力エンジン。デモの変換はページの中だけで行う。</p><ul class="tags"><li>Rust</li><li>WebAssembly</li><li>RP2350</li></ul></div>
+        <div class="project-meta"><span class="status">リリースあり</span>
+          <span>MIT OR Apache-2.0</span>
+
+
+          <a href="https://github.com/siska-tech/LittleIME#readme">資料 ↗</a>
+        </div></li>
+<li data-project="interface" id="project-kagura-desktop">
         <div><h4><a href="https://github.com/siska-tech/kagura-desktop">kagura-desktop ↗</a></h4><p>KAGURA-9 向け GEM 風デスクトップ。エディタ、SKK 入力、音楽トラッカーを備える。</p><ul class="tags"><li>C</li><li>MicroPython</li><li>SKK</li></ul></div>
         <div class="project-meta">
           <span>Apache-2.0</span>
@@ -360,7 +375,7 @@
     </section>
     <section class="band panel" id="playground" aria-labelledby="play-heading"><div class="wrap">
       <div class="section-head"><h2 id="play-heading">プレイグラウンド</h2><p>ブラウザで試せるツールです。操作画面は日本語のものもあります。</p></div>
-      <ul class="demo-list"><li><a href="../xlsxzero/"><div><strong>xlsxzero</strong><p>ブラウザ内で表計算データを Markdown に変換。</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="../pure-onnx-ocr/v0.3.1/"><div><strong>pure-onnx-ocr v0.3.1</strong><p>画像から文字を抽出。同梱モデルを使うには PP-OCRv5 を選択。</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="../naginata-trainer/"><div><strong>Naginata Trainer / 薙刀式練習</strong><p>一般的なキーボードで同時打鍵かな入力を練習。</p></div><span class="demo-type">JavaScript</span><span aria-hidden="true">↗</span></a></li><li><a href="../naginata-config/"><div><strong>Naginata Config / 薙刀式設定</strong><p>サンプル配列を編集。実機接続には WebHID 対応ブラウザが必要。</p></div><span class="demo-type">WebHID</span><span aria-hidden="true">↗</span></a></li><li><a href="../prompter/"><div><strong>Prompter / プロンプター</strong><p>進行用の台本をスクロール表示。</p></div><span class="demo-type">JavaScript</span><span aria-hidden="true">↗</span></a></li></ul>
+      <ul class="demo-list"><li><a href="../littleime/"><div><strong>LittleIME</strong><p>OS の日本語入力を使わずに、日本語を入力。文章はページの外に送りません。</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="../xlsxzero/"><div><strong>xlsxzero</strong><p>ブラウザ内で表計算データを Markdown に変換。</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="../pure-onnx-ocr/v0.3.1/"><div><strong>pure-onnx-ocr v0.3.1</strong><p>画像から文字を抽出。同梱モデルを使うには PP-OCRv5 を選択。</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="../naginata-trainer/"><div><strong>Naginata Trainer / 薙刀式練習</strong><p>一般的なキーボードで同時打鍵かな入力を練習。</p></div><span class="demo-type">JavaScript</span><span aria-hidden="true">↗</span></a></li><li><a href="../naginata-config/"><div><strong>Naginata Config / 薙刀式設定</strong><p>サンプル配列を編集。実機接続には WebHID 対応ブラウザが必要。</p></div><span class="demo-type">WebHID</span><span aria-hidden="true">↗</span></a></li><li><a href="../prompter/"><div><strong>Prompter / プロンプター</strong><p>進行用の台本をスクロール表示。</p></div><span class="demo-type">JavaScript</span><span aria-hidden="true">↗</span></a></li></ul>
       <details class="demo-archive"><summary>OCR の旧バージョン</summary><ul>
         <li><a href="../pure-onnx-ocr/">pure-onnx-ocr (original)</a></li><li><a href="../pure-onnx-ocr/v0.2.0/">pure-onnx-ocr v0.2.0</a></li>
       </ul></details>
