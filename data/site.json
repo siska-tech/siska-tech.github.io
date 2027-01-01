@@ -64,6 +64,7 @@
     {"title":["Computing hardware","コンピューティングハードウェア"],"examples":"Tang Nano 9K / W65C02S","kind":["Hardware results and design work","実機検証と設計段階"],"text":["KAGURA-HD documents a Tang Nano 9K and RP2040 carrier. The KAGURA-6502 carrier targets a real W65C02S. Integration simulation is recorded and hardware validation is pending.","KAGURA-HD は Tang Nano 9K と RP2040 を載せたキャリア基板の検証を公開。KAGURA-6502 は実 W65C02S を対象とし、統合シミュレーションの記録があり、実機照合はこれからです。"],"projects":["kagura-hd","kagura-6502"]}
   ],
   "demos": [
+    {"name":"LittleShrine — Debug Shrine Simulator","type":"Rust / WebAssembly","url":"/littleshrine/","text":["New Year Debug Hatsumode! Pray at the black sponge Debug Shrine, collect 108 offerings & fortunes in 23 languages.","新春デバッグ初詣！黒い導電性スポンジ製のデバッグ神社に参拝し、108供物・御神籤・23言語対応アプリをブラウザで体験。"]},
     {"name":"LittleIME","type":"WebAssembly","url":"/littleime/","text":["Type Japanese without an input method of your own. Your text stays in the page.","OS の日本語入力を使わずに、日本語を入力。文章はページの外に送りません。"]},
     {"name":"xlsxzero","type":"WebAssembly","url":"/xlsxzero/","text":["Convert spreadsheets to Markdown locally.","ブラウザ内で表計算データを Markdown に変換。"]},
     {"name":"pure-onnx-ocr v0.3.1","type":"WebAssembly","url":"/pure-onnx-ocr/v0.3.1/","text":["Run OCR on an image. Select PP-OCRv5 to use the bundled models.","画像から文字を抽出。同梱モデルを使うには PP-OCRv5 を選択。"]},

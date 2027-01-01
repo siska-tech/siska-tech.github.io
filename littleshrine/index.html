@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LittleShrine — Debug Shrine Simulator (WebAssembly / PicoCalc RP2350)</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #0e1119;
+    --panel: #171c28;
+    --bezel: #22293a;
+    --border: #3a4660;
+    --gold: #fad452;
+    --cyan: #58d4fc;
+    --green: #4af89c;
+    --text: #e6ebf5;
+    --muted: #98a8c4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 30% 15%, #1d2436 0%, var(--bg) 65%);
+    color: var(--text);
+    font-family: ui-monospace, "Cascadia Code", "Fira Code", Consolas, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 12px 28px;
+  }
+  header {
+    text-align: center;
+    max-width: 680px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 1.35rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .sub {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .device {
+    background: linear-gradient(180deg, #272f42 0%, #1a202e 100%);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+  }
+  .screen-wrap {
+    background: #080a0f;
+    border: 3px solid #121622;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9);
+  }
+  canvas {
+    display: block;
+    width: min(640px, 88vw);
+    height: min(640px, 88vw);
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #0e1119;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 640px;
+  }
+  button {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 11px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, transform 0.06s;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  button:hover { background: #242c40; border-color: var(--gold); }
+  button:active { transform: translateY(1px); }
+  button.primary { border-color: var(--gold); color: var(--gold); font-weight: 700; }
+  button.active { background: #24384e; border-color: var(--cyan); color: var(--cyan); }
+  .pad-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+  }
+  .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 42px);
+    grid-template-rows: repeat(2, 34px);
+    gap: 4px;
+  }
+  .dpad button { padding: 0; font-weight: 700; }
+  .status {
+    font-size: 0.76rem;
+    color: var(--muted);
+    text-align: center;
+    min-height: 1.2em;
+  }
+  .status strong { color: var(--green); }
+  footer {
+    margin-top: 14px;
+    max-width: 660px;
+    font-size: 0.74rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+  footer code { color: var(--cyan); }
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:6px;font-size:0.75rem;letter-spacing:0.08em;color:#fff6dc;display:inline-block;padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,#b8291e,#d4432a);border:1px solid rgba(250,212,82,0.7);">謹賀新年 2027 &middot; HAPPY NEW YEAR &middot; 新春デバッグ初詣</div>
+  <h1>LittleShrine 0.3.1 — Debug Shrine Simulator</h1>
+  <p class="sub">Pray. Build. Debug. Collect. Repeat. &middot; Pure Rust <code>#![no_std]</code> Engine (WebAssembly) &middot; 23 Languages &middot; 108 Offerings &middot; <a href="../" style="color:#fad452;text-decoration:none;">&larr; SISKA TECH</a></p>
+</header>
+
+<div class="device">
+  <div class="screen-wrap">
+    <canvas id="screen" width="320" height="320"></canvas>
+  </div>
+
+  <div class="pad-row">
+    <div class="dpad">
+      <span></span>
+      <button data-key="0" title="Up (W / ArrowUp)">&#9650;</button>
+      <span></span>
+      <button data-key="2" title="Left (A / ArrowLeft)">&#9664;</button>
+      <button data-key="1" title="Down (S / ArrowDown)">&#9660;</button>
+      <button data-key="3" title="Right (D / ArrowRight)">&#9654;</button>
+    </div>
+
+    <div class="toolbar" style="width:auto">
+      <button class="primary" data-key="4" title="Confirm (Enter / Space)">ENTER</button>
+      <button data-key="5" title="Back (Esc)">ESC</button>
+      <button data-key="6" title="Next Tab (Tab)">TAB</button>
+      <button data-key="16" title="Offering Encyclopedia 96x96 (I)">I: ENCYC</button>
+      <button data-key="12" title="Shrine View 2.0 (V)">V: VIEW</button>
+      <button data-key="14" title="Desk Lamp (Shift+L)">L: LAMP</button>
+      <button data-key="15" title="Oscilloscope Mode (Shift+W)">W: SCOPE</button>
+      <button data-key="8" title="Save to localStorage (F3)">F3: SAVE</button>
+      <button id="audioBtn" title="Toggle WebAudio BGM & Rain">AUDIO: OFF</button>
+    </div>
+  </div>
+
+  <div id="status" class="status">Loading LittleShrine WebAssembly + LSA4 Assets (1.27 MiB)...</div>
+</div>
+
+<footer>
+  Keys: <code>Arrow / WASD</code> Navigate &middot; <code>Enter / Space</code> Confirm &middot; <code>Tab</code> Switch Tab &middot;
+  <code>I</code> 96&times;96 Offering Encyclopedia &middot; <code>V</code> Shrine View 2.0 &middot; <code>Shift+L</code> Desk Lamp &middot;
+  <code>Shift+W</code> Scope Mode &middot; <code>M</code> Reduced Motion &middot; <code>F3</code> Save<br>
+  Same Pure Rust <code>littleshrine-core</code> + <code>littleshrine-i18n</code> engine compiled for PicoCalc RP2350 GENERAL (LittleDO<sup>r</sup>S ABI 1.0).
+  Translations: 23 languages (<code>native_reviewed: false</code>).
+</footer>
+
+<script>
+const LANG_PACKS = [
+  "MS.LSP", "EN.LSP", "JA.LSP", "VI.LSP", "MY.LSP", "ID.LSP", "TH.LSP", "KM.LSP",
+  "LO.LSP", "FIL.LSP", "MSARAB.LSP", "KO.LSP", "ZHHANS.LSP", "ZHHANT.LSP", "TA.LSP",
+  "HI.LSP", "BN.LSP", "AR.LSP", "DE.LSP", "FR.LSP", "ES.LSP", "PT.LSP", "RU.LSP"
+];
+const SAVE_KEY = "littleshrine_v1_save_b64";
+
+const canvas = document.getElementById("screen");
+const ctx = canvas.getContext("2d", { alpha: false });
+const statusEl = document.getElementById("status");
+const audioBtn = document.getElementById("audioBtn");
+
+let wasm = null;
+let audioCtx = null;
+let audioNode = null;
+let audioOn = false;
+let langCache = new Map();
+
+function copyToWasm(bytes) {
+  const ptr = wasm.wasm_alloc(bytes.length);
+  new Uint8Array(wasm.memory.buffer, ptr, bytes.length).set(bytes);
+  return ptr;
+}
+
+async function loadLangPack(langId) {
+  const file = LANG_PACKS[langId % LANG_PACKS.length];
+  let bytes = langCache.get(file);
+  if (!bytes) {
+    statusEl.textContent = `Loading language pack ${file}...`;
+    const resp = await fetch(`./assets/lang/${file}`);
+    if (!resp.ok) throw new Error(`Failed to fetch ${file}`);
+    bytes = new Uint8Array(await resp.arrayBuffer());
+    langCache.set(file, bytes);
+  }
+  const ptr = copyToWasm(bytes);
+  wasm.wasm_mount_lang(ptr, bytes.length);
+  statusEl.innerHTML = `<strong>READY</strong> &middot; Language: ${file.replace(".LSP", "")} &middot; 108 Nano Banana Offerings &middot; Click AUDIO for Lo-Fi BGM &amp; Rain`;
+}
+
+function saveToLocalStorage() {
+  const ptr = wasm.wasm_export_save();
+  const len = wasm.wasm_save_len();
+  const bytes = new Uint8Array(wasm.memory.buffer, ptr, len);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  localStorage.setItem(SAVE_KEY, btoa(bin));
+  statusEl.innerHTML = `<strong>SAVED</strong> to browser localStorage (CRC32 verified).`;
+}
+
+function restoreFromLocalStorage() {
+  const b64 = localStorage.getItem(SAVE_KEY);
+  if (!b64) return false;
+  try {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const ptr = copyToWasm(bytes);
+    return wasm.wasm_import_save(ptr, bytes.length) === 0;
+  } catch {
+    return false;
+  }
+}
+
+function toggleAudio() {
+  if (!wasm) return;
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC({ sampleRate: 22050 });
+    audioNode = audioCtx.createScriptProcessor(1024, 0, 2);
+    audioNode.onaudioprocess = (e) => {
+      const outL = e.outputBuffer.getChannelData(0);
+      const outR = e.outputBuffer.getChannelData(1);
+      if (!audioOn) {
+        outL.fill(0);
+        outR.fill(0);
+        return;
+      }
+      const frames = outL.length;
+      const ptr = wasm.wasm_render_audio(frames);
+      const src = new Float32Array(wasm.memory.buffer, ptr, frames * 2);
+      for (let i = 0; i < frames; i++) {
+        outL[i] = src[i * 2];
+        outR[i] = src[i * 2 + 1];
+      }
+    };
+    audioNode.connect(audioCtx.destination);
+  }
+  audioOn = !audioOn;
+  if (audioOn && audioCtx.state === "suspended") audioCtx.resume();
+  audioBtn.textContent = audioOn ? "AUDIO: ON" : "AUDIO: OFF";
+  audioBtn.classList.toggle("active", audioOn);
+}
+
+audioBtn.addEventListener("click", toggleAudio);
+
+function sendKey(id) {
+  if (!wasm) return;
+  wasm.wasm_push_key(id);
+}
+
+document.querySelectorAll("button[data-key]").forEach((btn) => {
+  btn.addEventListener("click", () => sendKey(Number(btn.dataset.key)));
+});
+
+window.addEventListener("keydown", (e) => {
+  if (!wasm) return;
+  let id = -1;
+  if (e.key === "ArrowUp" || e.key === "w") id = 0;
+  else if (e.key === "ArrowDown" || e.key === "s") id = 1;
+  else if (e.key === "ArrowLeft" || e.key === "a") id = 2;
+  else if (e.key === "ArrowRight" || e.key === "d") id = 3;
+  else if (e.key === "Enter" || e.key === " ") id = 4;
+  else if (e.key === "Escape") id = 5;
+  else if (e.key === "Tab") id = e.shiftKey ? 7 : 6;
+  else if (e.key === "F3" || e.key === "S") id = 8;
+  else if (e.key === "D") id = 9;
+  else if (e.key === "+" || e.key === "=") id = 10;
+  else if (e.key === "-") id = 11;
+  else if (e.key === "v" || e.key === "V") id = 12;
+  else if (e.key === "m" || e.key === "M") id = 13;
+  else if (e.key === "L") id = 14;
+  else if (e.key === "W") id = 15;
+  else if (e.key === "i" || e.key === "I" || e.key === "e" || e.key === "E") id = 16;
+
+  if (id >= 0) {
+    e.preventDefault();
+    sendKey(id);
+  }
+});
+
+async function boot() {
+  const [wasmResp, artResp] = await Promise.all([
+    fetch("./littleshrine_web.wasm"),
+    fetch("./assets/LSHRINE.DAT"),
+  ]);
+  const [wasmBuf, artBuf] = await Promise.all([
+    wasmResp.arrayBuffer(),
+    artResp.arrayBuffer(),
+  ]);
+  const inst = await WebAssembly.instantiate(wasmBuf, {});
+  wasm = inst.instance.exports;
+  wasm.wasm_init();
+
+  const artBytes = new Uint8Array(artBuf);
+  const artPtr = copyToWasm(artBytes);
+  if (wasm.wasm_mount_art(artPtr, artBytes.length) !== 0) {
+    throw new Error("Failed to mount LSA4 LSHRINE.DAT");
+  }
+
+  restoreFromLocalStorage();
+  await loadLangPack(wasm.wasm_get_lang_id());
+
+  let lastTs = performance.now();
+  let acc = 0;
+  const STEP_MS = 1000 / 30;
+  let langBusy = false;
+
+  function frame(ts) {
+    const dt = Math.min(100, ts - lastTs);
+    lastTs = ts;
+    acc += dt;
+    while (acc >= STEP_MS) {
+      wasm.wasm_tick();
+      acc -= STEP_MS;
+    }
+
+    const newLang = wasm.wasm_take_lang_changed();
+    if (newLang >= 0 && !langBusy) {
+      langBusy = true;
+      loadLangPack(newLang).finally(() => { langBusy = false; });
+    }
+    if (wasm.wasm_take_save_requested() === 1) {
+      saveToLocalStorage();
+    }
+
+    const rgbaPtr = wasm.wasm_render_rgba();
+    const pixels = new Uint8ClampedArray(wasm.memory.buffer, rgbaPtr, 320 * 320 * 4);
+    ctx.putImageData(new ImageData(pixels, 320, 320), 0, 0);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+boot().catch((err) => {
+  statusEl.textContent = `Boot error: ${err.message}`;
+  console.error(err);
+});
+</script>
+</body>
+</html>

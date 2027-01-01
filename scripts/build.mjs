@@ -117,6 +117,25 @@ function render(language, index) {
       <div class="hero-actions">${link('#projects', t('explore') + ' ↓', ' class="button primary"')}${link(site.github, t('view') + ' ↗', ' class="button secondary"')}</div></div>
       <figure class="hero-figure"><img class="hero-art" src="${prefix}assets/hero-concept.webp" alt="${local ? '基板の上に重なるソフトウェアのレイヤー' : 'Software layers floating above a circuit board'}" width="382" height="221" fetchpriority="high"><figcaption>${local ? '小型コンピューティングのコンセプトイラスト' : 'Small computing systems · Concept illustration'}</figcaption></figure>
     </div></section>
+    <section class="wrap newyear-wrap" aria-label="${local ? '新春特別企画 デバッグ神社初詣' : 'New Year Special: LittleShrine'}">
+      <div class="newyear-shrine">
+        <div class="newyear-copy">
+          <span class="newyear-badge">${local ? '謹賀新年 2027 · 新春デバッグ初詣' : 'HAPPY NEW YEAR 2027 · DEBUG HATSUMŌDE'}</span>
+          <h2>${local ? 'LittleShrine — デバッグ神社シミュレーター' : 'LittleShrine — Debug Shrine Simulator'}</h2>
+          <p>${local
+            ? '今年一年のビルド成功・ゼロ警告・実機一発起動を祈願しませんか？黒い導電性スポンジ製のデバッグ神社に参拝し、108種の供物・108種の御神籤・全23言語対応の Pure Rust（PicoCalc RP2350）実アプリをそのままブラウザで遊べます。'
+            : 'Start the New Year with zero warnings and clean builds. Visit the handmade black conductive-sponge Debug Shrine right in your browser — 108 collectible offerings, 108 engineering fortunes, and 23 languages powered by the exact PicoCalc RP2350 Pure Rust engine via WebAssembly.'
+          }</p>
+          <div class="newyear-actions">
+            <a class="button newyear-btn" href="${internal('/littleshrine/')}">${local ? 'デバッグ神社へ初詣する（ブラウザで遊ぶ） ↗' : 'Visit Debug Shrine (Play in Browser) ↗'}</a>
+            <span class="newyear-meta">${local ? 'WebAssembly · 音あり · 全23言語' : 'WebAssembly · Audio · 23 Languages'}</span>
+          </div>
+        </div>
+        <a class="newyear-thumb" href="${internal('/littleshrine/')}" aria-label="${local ? 'LittleShrine を開く' : 'Open LittleShrine'}">
+          <img src="${prefix}littleshrine/preview.png" alt="${local ? 'LittleShrine デバッグ神社 320x320 ドット絵画面' : 'LittleShrine Debug Shrine 320x320 pixel-art scene'}" width="320" height="320" loading="lazy">
+        </a>
+      </div>
+    </section>
     <section class="band wrap" id="projects" aria-labelledby="featured-heading">
       ${sectionTitle('featured-heading', 'featured', 'featuredIntro')}<div class="feature-grid">${featured}</div>
       <p class="more">${link('#all-projects', t('all') + ' ↓')}</p>

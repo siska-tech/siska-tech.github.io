@@ -147,3 +147,86 @@ h4 { font-size: 1.04rem; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: no-preference) {
   a, summary { transition: color .15s ease, background-color .15s ease, border-color .15s ease; }
 }
+
+/* New Year 2027 — LittleShrine Debug Hatsumode Festive Banner */
+.newyear-wrap { margin-top: 1.25rem; margin-bottom: 0.5rem; }
+.newyear-shrine {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.35rem 1.5rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(250, 212, 82, 0.16), transparent 46%),
+    radial-gradient(circle at 12% 85%, rgba(201, 59, 43, 0.18), transparent 50%),
+    linear-gradient(135deg, #16131f 0%, #111829 55%, #1c141c 100%);
+  border: 1.5px solid rgba(250, 212, 82, 0.55);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(201, 59, 43, 0.35);
+}
+.newyear-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b8291e, #d4432a);
+  color: #fff6dc;
+  border: 1px solid rgba(250, 212, 82, 0.65);
+  margin-bottom: 0.55rem;
+}
+.newyear-shrine h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.35rem;
+  color: #fad452;
+}
+.newyear-shrine p {
+  margin: 0 0 1rem;
+  color: #d9e2f2;
+  line-height: 1.65;
+  font-size: 0.94rem;
+}
+.newyear-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+.newyear-btn {
+  background: linear-gradient(180deg, #fad452 0%, #e0ab2b 100%) !important;
+  color: #1a1206 !important;
+  border: 1px solid #ffe799 !important;
+  font-weight: 700;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(250, 212, 82, 0.28);
+}
+.newyear-btn:hover { filter: brightness(1.07); }
+.newyear-meta {
+  font-size: 0.8rem;
+  color: #b7c4dc;
+}
+.newyear-thumb {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid rgba(250, 212, 82, 0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  width: 172px;
+  height: 172px;
+  flex-shrink: 0;
+}
+.newyear-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  object-fit: cover;
+}
+@media (max-width: 720px) {
+  .newyear-shrine { grid-template-columns: 1fr; }
+  .newyear-thumb { width: 156px; height: 156px; margin: 0 auto; }
+}

@@ -40,6 +40,22 @@
       <div class="hero-actions"><a href="#projects" class="button primary">プロジェクトを見る ↓</a><a href="https://github.com/siska-tech" class="button secondary">GitHub で見る ↗</a></div></div>
       <figure class="hero-figure"><img class="hero-art" src="../assets/hero-concept.webp" alt="基板の上に重なるソフトウェアのレイヤー" width="382" height="221" fetchpriority="high"><figcaption>小型コンピューティングのコンセプトイラスト</figcaption></figure>
     </div></section>
+    <section class="wrap newyear-wrap" aria-label="新春特別企画 デバッグ神社初詣">
+      <div class="newyear-shrine">
+        <div class="newyear-copy">
+          <span class="newyear-badge">謹賀新年 2027 · 新春デバッグ初詣</span>
+          <h2>LittleShrine — デバッグ神社シミュレーター</h2>
+          <p>今年一年のビルド成功・ゼロ警告・実機一発起動を祈願しませんか？黒い導電性スポンジ製のデバッグ神社に参拝し、108種の供物・108種の御神籤・全23言語対応の Pure Rust（PicoCalc RP2350）実アプリをそのままブラウザで遊べます。</p>
+          <div class="newyear-actions">
+            <a class="button newyear-btn" href="../littleshrine/">デバッグ神社へ初詣する（ブラウザで遊ぶ） ↗</a>
+            <span class="newyear-meta">WebAssembly · 音あり · 全23言語</span>
+          </div>
+        </div>
+        <a class="newyear-thumb" href="../littleshrine/" aria-label="LittleShrine を開く">
+          <img src="../littleshrine/preview.png" alt="LittleShrine デバッグ神社 320x320 ドット絵画面" width="320" height="320" loading="lazy">
+        </a>
+      </div>
+    </section>
     <section class="band wrap" id="projects" aria-labelledby="featured-heading">
       <div class="section-head"><h2 id="featured-heading">注目プロジェクト</h2><p>映像回路、組み込みソフト、手元で動く実用ツール。</p></div><div class="feature-grid"><article class="feature">
     <div class="feature-art"><ol class="diagram" aria-label="KAGURA-HD"><li>RP2040</li><li>SPI / QSPI</li><li>FPGA</li><li>HDMI</li></ol></div>
@@ -375,7 +391,7 @@
     </section>
     <section class="band panel" id="playground" aria-labelledby="play-heading"><div class="wrap">
       <div class="section-head"><h2 id="play-heading">プレイグラウンド</h2><p>ブラウザで試せるツールです。操作画面は日本語のものもあります。</p></div>
-      <ul class="demo-list"><li><a href="../littleime/"><div><strong>LittleIME</strong><p>OS の日本語入力を使わずに、日本語を入力。文章はページの外に送りません。</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="../xlsxzero/"><div><strong>xlsxzero</strong><p>ブラウザ内で表計算データを Markdown に変換。</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="../pure-onnx-ocr/v0.3.1/"><div><strong>pure-onnx-ocr v0.3.1</strong><p>画像から文字を抽出。同梱モデルを使うには PP-OCRv5 を選択。</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="../naginata-trainer/"><div><strong>Naginata Trainer / 薙刀式練習</strong><p>一般的なキーボードで同時打鍵かな入力を練習。</p></div><span class="demo-type">JavaScript</span><span aria-hidden="true">↗</span></a></li><li><a href="../naginata-config/"><div><strong>Naginata Config / 薙刀式設定</strong><p>サンプル配列を編集。実機接続には WebHID 対応ブラウザが必要。</p></div><span class="demo-type">WebHID</span><span aria-hidden="true">↗</span></a></li><li><a href="../prompter/"><div><strong>Prompter / プロンプター</strong><p>進行用の台本をスクロール表示。</p></div><span class="demo-type">JavaScript</span><span aria-hidden="true">↗</span></a></li></ul>
+      <ul class="demo-list"><li><a href="../littleshrine/"><div><strong>LittleShrine — Debug Shrine Simulator</strong><p>新春デバッグ初詣！黒い導電性スポンジ製のデバッグ神社に参拝し、108供物・御神籤・23言語対応アプリをブラウザで体験。</p></div><span class="demo-type">Rust / WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="../littleime/"><div><strong>LittleIME</strong><p>OS の日本語入力を使わずに、日本語を入力。文章はページの外に送りません。</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="../xlsxzero/"><div><strong>xlsxzero</strong><p>ブラウザ内で表計算データを Markdown に変換。</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="../pure-onnx-ocr/v0.3.1/"><div><strong>pure-onnx-ocr v0.3.1</strong><p>画像から文字を抽出。同梱モデルを使うには PP-OCRv5 を選択。</p></div><span class="demo-type">WebAssembly</span><span aria-hidden="true">↗</span></a></li><li><a href="../naginata-trainer/"><div><strong>Naginata Trainer / 薙刀式練習</strong><p>一般的なキーボードで同時打鍵かな入力を練習。</p></div><span class="demo-type">JavaScript</span><span aria-hidden="true">↗</span></a></li><li><a href="../naginata-config/"><div><strong>Naginata Config / 薙刀式設定</strong><p>サンプル配列を編集。実機接続には WebHID 対応ブラウザが必要。</p></div><span class="demo-type">WebHID</span><span aria-hidden="true">↗</span></a></li><li><a href="../prompter/"><div><strong>Prompter / プロンプター</strong><p>進行用の台本をスクロール表示。</p></div><span class="demo-type">JavaScript</span><span aria-hidden="true">↗</span></a></li></ul>
       <details class="demo-archive"><summary>OCR の旧バージョン</summary><ul>
         <li><a href="../pure-onnx-ocr/">pure-onnx-ocr (original)</a></li><li><a href="../pure-onnx-ocr/v0.2.0/">pure-onnx-ocr v0.2.0</a></li>
       </ul></details>
