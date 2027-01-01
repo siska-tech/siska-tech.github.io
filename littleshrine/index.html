@@ -161,7 +161,7 @@
       <button data-key="14" title="Desk Lamp (Shift+L)">L: LAMP</button>
       <button data-key="15" title="Oscilloscope Mode (Shift+W)">W: SCOPE</button>
       <button data-key="8" title="Save to localStorage (F3)">F3: SAVE</button>
-      <button id="audioBtn" title="Toggle WebAudio BGM & Rain">AUDIO: OFF</button>
+      <button id="audioBtn" class="active" title="Toggle WebAudio BGM & Rain">AUDIO: ON</button>
     </div>
   </div>
 
@@ -192,7 +192,7 @@ const audioBtn = document.getElementById("audioBtn");
 let wasm = null;
 let audioCtx = null;
 let audioNode = null;
-let audioOn = false;
+let audioOn = true;
 let langCache = new Map();
 
 function copyToWasm(bytes) {
@@ -240,11 +240,11 @@ function restoreFromLocalStorage() {
   }
 }
 
-function toggleAudio() {
-  if (!wasm) return;
+function ensureAudioStarted() {
+  if (!wasm || !audioOn) return;
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
-    audioCtx = new AC({ sampleRate: 22050 });
+    audioCtx = new AC({ sampleRate: 16000 });
     audioNode = audioCtx.createScriptProcessor(1024, 0, 2);
     audioNode.onaudioprocess = (e) => {
       const outL = e.outputBuffer.getChannelData(0);
@@ -264,8 +264,13 @@ function toggleAudio() {
     };
     audioNode.connect(audioCtx.destination);
   }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+}
+
+function toggleAudio() {
+  if (!wasm) return;
   audioOn = !audioOn;
-  if (audioOn && audioCtx.state === "suspended") audioCtx.resume();
+  if (audioOn) ensureAudioStarted();
   audioBtn.textContent = audioOn ? "AUDIO: ON" : "AUDIO: OFF";
   audioBtn.classList.toggle("active", audioOn);
 }
@@ -274,8 +279,11 @@ audioBtn.addEventListener("click", toggleAudio);
 
 function sendKey(id) {
   if (!wasm) return;
+  ensureAudioStarted();
   wasm.wasm_push_key(id);
 }
+
+window.addEventListener("pointerdown", () => ensureAudioStarted(), { passive: true });
 
 document.querySelectorAll("button[data-key]").forEach((btn) => {
   btn.addEventListener("click", () => sendKey(Number(btn.dataset.key)));
@@ -328,6 +336,7 @@ async function boot() {
 
   restoreFromLocalStorage();
   await loadLangPack(wasm.wasm_get_lang_id());
+  try { ensureAudioStarted(); } catch {}
 
   let lastTs = performance.now();
   let acc = 0;
